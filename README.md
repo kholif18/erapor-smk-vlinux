@@ -16,12 +16,12 @@ Aplikasi web asli (source ter-encode **ionCube**) dijalankan **apa adanya** di d
 dengan **PostgreSQL 14** sebagai basis data — **tanpa Wine, tanpa Windows**.
 Cukup masuk folder ini → `./run.sh` → buka `http://localhost:3154`.
 
-> 🆕 **Baru mengenal Docker?** Ikuti **[INSTALL.md](INSTALL.md)** — panduan
+>  **Baru mengenal Docker?** Ikuti **[INSTALL.md](INSTALL.md)** — panduan
 > langkah-demi-langkah dari nol sampai aplikasi bisa dibuka dan login.
 
 ---
 
-## 🚀 Cara Menjalankan
+## Cara Menjalankan
 
 ### Prasyarat
 
@@ -38,7 +38,7 @@ chmod +x run.sh
 
 Lalu buka **http://localhost:3154**
 
-> ⏱️ **Import database pertama kali** (dump 13 MB) berjalan otomatis di latar belakang
+> ⏱ **Import database pertama kali** (dump 13 MB) berjalan otomatis di latar belakang
 > dan membutuhkan waktu **10–30 detik**. Bila halaman masih error/kosong, tunggu sebentar lalu muat ulang.
 
 Atau secara manual:
@@ -59,7 +59,7 @@ docker compose logs -f     # pantau log
 
 ---
 
-## 🔑 Login
+## Login
 
 | Field    | Nilai pertama kali                                |
 |----------|---------------------------------------------------|
@@ -83,11 +83,11 @@ docker compose logs -f     # pantau log
 > muncul sekolah contoh **SMK NEGERI 1 CONTOH** dengan akun
 > `guru1` / `guru123` (guru mapel Matematika sekaligus wali kelas X RPL 1)
 > dan `siswa1` / `siswa123`. Detail di bagian
-> [Data Dummy untuk Uji Coba](#-data-dummy-untuk-uji-coba).
+> [Data Dummy untuk Uji Coba](#data-dummy-untuk-uji-coba).
 
 ---
 
-## 🔌 Menghubungkan Aplikasi Lain ke Database
+## Menghubungkan Aplikasi Lain ke Database
 
 Database bundle ini boleh dipakai aplikasi pendamping lain (container lain
 yang berada di jaringan Docker yang sama, atau aplikasi di host).
@@ -108,14 +108,14 @@ Contoh DSN:
 host=erapor-smk-db port=54975 user=postgres password='rsp_2025dev_rebornrapor25#' dbname=db_neweraporsmk
 ```
 
-> ⚠️ `host=erapor-smk-db` adalah **nama container** PostgreSQL, bukan nama database.
+>  `host=erapor-smk-db` adalah **nama container** PostgreSQL, bukan nama database.
 > Nama database ditulis di `dbname=`. Nilai-nilai di atas berasal dari `.env`
 > bundle ini (`database.default.*` = `POSTGRES_*`, satu sumber nilai) —
 > sama dengan kredensial bawaan installer Windows (`.encapp`).
 
 ---
 
-## 🧪 Data Dummy untuk Uji Coba
+## Data Dummy untuk Uji Coba
 
 [`docs/seed-contoh.sql`](docs/seed-contoh.sql) menyemai data minimal agar
 seluruh menu per peran muncul tanpa Dapodik: 1 sekolah, 1 PTK guru
@@ -140,7 +140,7 @@ Data dummy bersifat opsional: untuk kembali ke kondisi fresh installer,
 
 ---
 
-## ✅ Fitur yang Sudah Diuji
+## Fitur yang Sudah Diuji
 
 Diuji pada **2026-12-24** di PC ini (Docker Compose V2), mode `CI_ENVIRONMENT = production`.
 **Seluruh halaman dicek minimum 2×** (crawl menu per peran + uji fungsional;
@@ -148,23 +148,23 @@ hasil antar-pass dibandingkan dan identik):
 
 | # | Fitur | Status |
 |---|-------|--------|
-| 1 | Halaman login tampil (HTTP 200, tema `smk-theme`, footer "Versi 2025.1") | ✅ |
-| 2 | Dropdown **Sekolah & Semester** terisi dari database (fresh: "Belum Ada Sekolah" + `20252`; dengan dummy: SMK NEGERI 1 CONTOH) | ✅ |
-| 3 | **Login 3 peran** — administrator, guru (`guru1`), siswa (`siswa1`) → "Login Sukses", dashboard masing-masing (`/dashboard/admin|guru|siswa`) | ✅ |
-| 4 | **Sweep menu Admin: 65 halaman HTTP 200** (3 pass identik) — termasuk `backup_restore`, `koneksi`, cetak UKK/skillpass/SKL/transkrip, leger, PKL, kokurikuler | ✅ |
-| 5 | **Sweep menu Guru: 28 halaman HTTP 200** (2 pass identik; 18 menu wali kelas muncul setelah dummy kurikulum+kelas terisi — *input_absensi*, *catatan wali*, *kenaikan*, *data_siswa_walas*, dst.) | ✅ |
-| 6 | **Sweep menu Siswa: 5 halaman HTTP 200** (2 pass identik) | ✅ |
-| 7 | `list_nilairapor` (POST, rombel dummy) → tabel siswa tampil | ✅ |
-| 8 | **Generate rapor per siswa** (`generate_rapor_merdeka25`) → "Proses Cetak Nilai Rapor Selesai" + PDF per siswa valid | ✅ |
-| 9 | **Generate rapor per kelas** (`buat_rapor_merdeka25`) → PDF `Rapor XRPL1.pdf`, terunduh via HTTP 200 `application/pdf` | ✅ |
-| 10 | Unduh PDF panduan (`/file_panduan/panduan.pdf`, range 206) & aset statis | ✅ |
-| 11 | **Upload logo/ttd/kop** (`upload_logottd`) → file tersimpan + baris `tambah.logo_ttdkepsek` terisi | ✅ |
-| 12 | **Backup aplikasi** (`backup_apperapor`) → berkas `.xsp` tercipta di `public/bcfile/` | ✅ |
-| 13 | `tes_koneksi` Dapodik tanpa webservice → JSON error rapi ("Data Webservice tidak ditemukan"), bukan 500 | ✅ |
-| 14 | Password salah ditolak ("Maaf Password anda salah"); **logout** menutup sesi; halaman terproteksi kembali ke login | ✅ |
-| 15 | Hak akses peran: guru/siswa ke halaman admin (dan admin ke halaman guru/siswa) → `/aksesdibatasi` | ✅ |
-| 16 | Siklus `docker compose down && up -d` — data dummy **bertahan**, login tetap bisa | ✅ |
-| 17 | ionCube Loader aktif di PHP 8.2; ekstensi pgsql/gd/zip/bz2/intl/exif/gettext/bcmath terpasang | ✅ |
+| 1 | Halaman login tampil (HTTP 200, tema `smk-theme`, footer "Versi 2025.1") | OK |
+| 2 | Dropdown **Sekolah & Semester** terisi dari database (fresh: "Belum Ada Sekolah" + `20252`; dengan dummy: SMK NEGERI 1 CONTOH) | OK |
+| 3 | **Login 3 peran** — administrator, guru (`guru1`), siswa (`siswa1`) → "Login Sukses", dashboard masing-masing (`/dashboard/admin|guru|siswa`) | OK |
+| 4 | **Sweep menu Admin: 65 halaman HTTP 200** (3 pass identik) — termasuk `backup_restore`, `koneksi`, cetak UKK/skillpass/SKL/transkrip, leger, PKL, kokurikuler | OK |
+| 5 | **Sweep menu Guru: 28 halaman HTTP 200** (2 pass identik; 18 menu wali kelas muncul setelah dummy kurikulum+kelas terisi — *input_absensi*, *catatan wali*, *kenaikan*, *data_siswa_walas*, dst.) | OK |
+| 6 | **Sweep menu Siswa: 5 halaman HTTP 200** (2 pass identik) | OK |
+| 7 | `list_nilairapor` (POST, rombel dummy) → tabel siswa tampil | OK |
+| 8 | **Generate rapor per siswa** (`generate_rapor_merdeka25`) → "Proses Cetak Nilai Rapor Selesai" + PDF per siswa valid | OK |
+| 9 | **Generate rapor per kelas** (`buat_rapor_merdeka25`) → PDF `Rapor XRPL1.pdf`, terunduh via HTTP 200 `application/pdf` | OK |
+| 10 | Unduh PDF panduan (`/file_panduan/panduan.pdf`, range 206) & aset statis | OK |
+| 11 | **Upload logo/ttd/kop** (`upload_logottd`) → file tersimpan + baris `tambah.logo_ttdkepsek` terisi | OK |
+| 12 | **Backup aplikasi** (`backup_apperapor`) → berkas `.xsp` tercipta di `public/bcfile/` | OK |
+| 13 | `tes_koneksi` Dapodik tanpa webservice → JSON error rapi ("Data Webservice tidak ditemukan"), bukan 500 | OK |
+| 14 | Password salah ditolak ("Maaf Password anda salah"); **logout** menutup sesi; halaman terproteksi kembali ke login | OK |
+| 15 | Hak akses peran: guru/siswa ke halaman admin (dan admin ke halaman guru/siswa) → `/aksesdibatasi` | OK |
+| 16 | Siklus `docker compose down && up -d` — data dummy **bertahan**, login tetap bisa | OK |
+| 17 | ionCube Loader aktif di PHP 8.2; ekstensi pgsql/gd/zip/bz2/intl/exif/gettext/bcmath terpasang | OK |
 
 Interaksi tarik/kirim **Dapodik sungguhan** dan unduh rapor oleh siswa
 (menunggu izin tampil dari admin/wali kelas) belum bisa diuji di PC ini
@@ -172,7 +172,7 @@ karena tidak ada server Dapodik — perilaku keduanya mengikuti aplikasi aslinya
 
 ---
 
-## ⚠️ Kecacatan Bawaan Aplikasi
+## Kecacatan Bawaan Aplikasi
 
 > **Bukan bug port Linux.** Source `app/` terverifikasi **identik byte-to-byte**
 > dengan ekstraksi installer Windows. Kecacatan di bawah adalah logika aplikasi
@@ -187,7 +187,7 @@ karena tidak ada server Dapodik — perilaku keduanya mengikuti aplikasi aslinya
 
 ---
 
-## 🏗️ Arsitektur & Stack
+## Arsitektur & Stack
 
 ```
 ┌──────────────────────────────────────────────────────────┐
@@ -223,7 +223,7 @@ installer SMK (`.encapp` / `configapp/config.php`), bukan karangan bundle ini.
 
 ---
 
-## 📁 Struktur Repository
+## Struktur Repository
 
 | Path | Fungsi |
 |------|--------|
@@ -257,7 +257,7 @@ installer SMK (`.encapp` / `configapp/config.php`), bukan karangan bundle ini.
 
 ---
 
-## 🛠️ Pemecahan Masalah
+## Pemecahan Masalah
 
 | Gejala | Penyebab | Solusi |
 |--------|----------|--------|
@@ -271,7 +271,7 @@ installer SMK (`.encapp` / `configapp/config.php`), bukan karangan bundle ini.
 
 ---
 
-## 📜 Catatan Teknis
+## Catatan Teknis
 
 - **ionCube Loader** (PHP 8.2) terpasang di container; source asli **tidak dapat dimodifikasi**,
   sehingga semua penyesuaian dilakukan di **level environment** (Docker / PHP / DB / permission).
@@ -295,7 +295,7 @@ installer SMK (`.encapp` / `configapp/config.php`), bukan karangan bundle ini.
 
 ---
 
-## 📄 Lisensi & Atribusi
+## Lisensi & Atribusi
 
 - **Aplikasi e-Rapor SMK 2025.1** — Direktorat SMK, Kementerian Pendidikan,
   Kebudayaan, Riset, dan Teknologi Republik Indonesia. Dikembangkan oleh

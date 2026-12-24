@@ -1,4 +1,4 @@
-# 📦 Panduan Pemasangan (INSTALL)
+# Panduan Pemasangan (INSTALL)
 
 Panduan langkah-demi-langkah untuk **orang awam** — dari nol sampai e-Rapor SMK
 2025.1 jalan di komputer Anda. Tidak perlu tahu pemrograman; cukup ikuti urutannya.
@@ -113,8 +113,8 @@ Tunggu **3–10 menit** pada pemakaian pertama (mengunduh image + impor database
 Proses selesai ketika muncul kira-kira:
 
 ```
-✅ … (run.sh menyelesaikan langkah [3/3] Success!)
-👉 http://localhost:3154
+OK … (run.sh menyelesaikan langkah [3/3] Success!)
+ http://localhost:3154
 ```
 
 > **Jangan tutup terminal** selama aplikasi dipakai (atau jalankan ulang
@@ -160,7 +160,7 @@ curl -s -o /dev/null -w "%{http_code}\n" http://localhost:3154/
 | Lihat log | `docker logs -f erapor-smk-web` |
 | Matikan total | `docker compose down` lalu tutup terminal |
 
-> ⚠️ **Salah kaprah umum:** `docker compose down -v` atau `docker volume rm` akan
+>  **Salah kaprah umum:** `docker compose down -v` atau `docker volume rm` akan
 > **menghapus seluruh data rapor**. Jangan dijalankan kalau tidak ingin reset total.
 
 ---
@@ -258,7 +258,7 @@ dengan reset total (langkah 9 — semua data hilang).
 
 ## 9. Menghapus / Reset Total
 
-> ⚠️ **Semua data rapor akan hilang permanen.** Backup dulu bila perlu:
+>  **Semua data rapor akan hilang permanen.** Backup dulu bila perlu:
 > `docker exec erapor-smk-db pg_dump -U postgres -p 54975 -Fc db_neweraporsmk > backup.dump`
 
 ```bash
@@ -306,6 +306,6 @@ seluruh kode asli ikut apa adanya, dijalankan di Linux tanpa Wine/emulator.
 
 ---
 
-## 📄 Lisensi & Atribusi
+## Lisensi & Atribusi
 
 Lihat bagian [Lisensi & Atribusi](README.md#-lisensi--atribusi) di README.
