@@ -1,0 +1,50 @@
+services:
+  db:
+    image: postgres:14-alpine
+    container_name: erapor-smk-db
+    # Port 54975 = DB_PORT default of the SMK installer (see .encapp)
+    command: postgres -p 54975 -c timezone=Asia/Jakarta -c log_timezone=Asia/Jakarta
+    environment:
+      # Diambil dari file .env (satu sumber nilai, sama dengan database.default.*)
+      POSTGRES_DB: ${POSTGRES_DB:-db_neweraporsmk}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-rsp_2025dev_rebornrapor25#}
+      TZ: Asia/Jakarta
+    volumes:
+      - ./db-init:/docker-entrypoint-initdb.d
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "54975:54975" # PostgreSQL port mapped to host
+      - "3154:3154"   # Apache web port mapped to host (routed to web container)
+    restart: always
+    networks:
+      - erapor-smk
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: erapor-smk-web
+    environment:
+      TZ: Asia/Jakarta
+    network_mode: "service:db" # Share network stack with db (forces localhost:54975 connection to resolve to db container)
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      - db
+    restart: always
+
+volumes:
+  pgdata:
+    driver: local
+
+# Jaringan bersama supaya proyek lain bisa langsung menghubungi
+# container database ini lewat nama container `erapor-smk-db`:
+#   networks:
+#     erapor-smk:
+#       external: true
+#       name: erapor-smk
+networks:
+  erapor-smk:
+    name: erapor-smk
+    driver: bridge
